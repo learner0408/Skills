@@ -9,8 +9,8 @@ description: >
 
 ## Instructions
 
-1. **Read conventions** — project-local `CONVENTIONS.md` if present, else
-   project-local `AGENTS.md`, else project-local `CLAUDE.md`, else
+1. **Read conventions** — project-local `AGENTS.md` if present, else
+   project-local `CLAUDE.md`, else project-local `CONVENTIONS.md`, else
    `~/.config/opencode/CONVENTIONS.md`. Read `ARCHITECTURE.md` at the project
    root if it exists and map the target code to its modules.
 2. **Determine the test framework** — from CONVENTIONS.md, or inspect

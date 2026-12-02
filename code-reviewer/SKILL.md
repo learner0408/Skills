@@ -9,9 +9,9 @@ description: >
 
 ## Instructions
 
-1. Read conventions for the project — project-local `CONVENTIONS.md` if
-   present, else project-local `AGENTS.md`, else project-local `CLAUDE.md`,
-   else `~/.config/opencode/CONVENTIONS.md`
+1. Read conventions for the project — project-local `AGENTS.md` if present,
+   else project-local `CLAUDE.md`, else project-local `CONVENTIONS.md`, else
+   `~/.config/opencode/CONVENTIONS.md`
 2. Review the provided code/diff for:
    - **Correctness** — logic errors, edge cases, regressions
    - **Security** — injection, secrets in code, auth bypass, input validation

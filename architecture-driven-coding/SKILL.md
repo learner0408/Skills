@@ -11,8 +11,8 @@ description: >
 
 ## Instructions
 
-1. **Read conventions** — project-local `CONVENTIONS.md` if present, else
-   project-local `AGENTS.md`, else project-local `CLAUDE.md`, else
+1. **Read conventions** — project-local `AGENTS.md` if present, else
+   project-local `CLAUDE.md`, else project-local `CONVENTIONS.md`, else
    `~/.config/opencode/CONVENTIONS.md`
 2. **Locate `ARCHITECTURE.md`** at the project root (walk up from the current directory if needed)
 3. **If missing** — STOP. Do not write any code. Follow "Stop and Ask" below

@@ -6,7 +6,7 @@ description: >
   patterns), grill the user on undetermined convention decisions one
   question at a time, then write the file. Use for "define our
   conventions", "set up CONVENTIONS.md", or when a pipeline gate finds no
-  conventions file. Skip when CONVENTIONS.md, AGENTS.md, or CLAUDE.md
+  conventions file. Skip when AGENTS.md, CLAUDE.md, or CONVENTIONS.md
   already exists, or for architecture decisions — use architecture-doc.
 ---
 
