@@ -10,6 +10,7 @@ description: >
 ## Instructions
 
 1. **Read conventions** — project-local `CONVENTIONS.md` if present, else
+   project-local `AGENTS.md`, else project-local `CLAUDE.md`, else
    `~/.config/opencode/CONVENTIONS.md`. Read `ARCHITECTURE.md` at the project
    root if it exists and map the target code to its modules.
 2. **Determine the test framework** — from CONVENTIONS.md, or inspect
@@ -27,10 +28,18 @@ description: >
 5. **Write the tests** — unit tests for pure logic and isolated functions;
    integration tests where components interact. Use the project's patterns and
    mocks. Cover normal paths, edge cases, and failure cases.
-6. **Execute the tests** — run them with the project's test command scoped to
+6. **Detect agent/LLM behavior** — inspect the scoped code for prompts sent to
+   models, LLM API calls, tool-call handling, or model-output parsing. If
+   present, also write evals with the DeepEval framework using metrics
+   appropriate to the behavior (e.g. hallucination, answer relevancy,
+   correctness), and run them with the project's test command. Report evals
+   separately from unit and integration tests. If absent, note "no agent code
+   detected" and move on.
+7. **Execute the tests** — run them with the project's test command scoped to
    the new files. Record which pass and which fail.
-7. **Report, do not fix** — output the report below. Do not modify or patch the
-   code under test. Suggested fixes are handed to the coding agent to implement.
+8. **Report, do not fix** — output the report below. Do not modify or patch the
+   code under test. Suggested fixes are handed to the `code-fixer` skill to
+   apply.
 
 ## Output Format
 
@@ -40,12 +49,13 @@ description: >
 - Framework: [name + version]
 - Scope: [newly written code | full project]
 - Tests added: [count]
+- Evals added: [count — DeepEval] | [none — no agent code detected]
 
 ## Results
 - Passing: [count] — [name or file list]
 - Failing: [count] — [name or file list]
 
-## Suggested Fixes (for coding agent)
+## Suggested Fixes (for code-fixer)
 ### [Failed test / file]
 - **File**: path/to/file.ts:42
 - **Failure**: error message or assertion
@@ -60,12 +70,12 @@ With a backend using Vitest and `src/billing/` just added:
 - tests covering `createInvoice`, `applyDiscount`, edge cases (negative totals,
   missing customer), failure path (payment declined)
 - run `npx vitest run src/billing`
-- report passing/failing counts and hand suggested fixes to the coding agent
+- report passing/failing counts and hand suggested fixes to `code-fixer`
 
 ## Out of scope
 
 - Fixing or patching the code under test — suggested fixes go in the report for
-  the coding agent to apply
+  the `code-fixer` skill to apply
 - Reviewing or debugging existing tests the skill did not write
 - E2E authoring unless explicitly requested
 - Test plan documents without test files

@@ -15,8 +15,11 @@ description: |
    up facts from the environment instead of asking, and do not write anything
    until the user confirms shared understanding.
 2. **Scan the project first** — working directory, project root, any existing
-   `CONVENTIONS.md`, `README.md`, `package.json`, or config files. Extract facts
-   yourself; grill only on decisions.
+   `REQUIREMENTS.md`, `CONVENTIONS.md`, `README.md`, `package.json`, or config
+   files. Extract facts yourself; grill only on decisions. If `REQUIREMENTS.md`
+   exists, treat it as the fixed WHAT input (goals, features, acceptance
+   criteria) — derive the Overview from it and confirm; never re-grill
+   requirements.
 3. **Walk the decision tree** below, in order. Ask one question at a time and
    wait for each answer before continuing. For every question, provide your
    recommended answer.
@@ -25,10 +28,14 @@ description: |
 
 ## Decision tree (grill topics)
 
-Grill the user on each topic. Sections 6 and 7 are optional — only walk them if
-applicable; otherwise confirm they don't apply and move on.
+Grill the user on each topic. Architecture decisions (topics 2–7) are always
+grilled and validated by the user even when a requirements spec exists — the
+spec fixes the WHAT, never the HOW. Sections 6 and 7 are optional — only walk
+them if applicable; otherwise confirm they don't apply and move on.
 
-1. **Overview** — what the system does, its goals and non-goals
+1. **Overview** — what the system does, its goals and non-goals. With
+   `REQUIREMENTS.md` present, derive this from the spec and confirm it rather
+   than grilling
 2. **Tech stack** — language, framework, key libraries, tooling, versions
 3. **Directory structure** — layout style (feature-based, layered) and rationale
 4. **Module / component breakdown** — how responsibility splits across modules
@@ -67,6 +74,8 @@ Input: "Write the architecture doc for our new analytics platform."
 
 ## Out of scope
 
+- Requirements gathering — the `requirements-spec` skill owns the WHAT; this
+  skill consumes `REQUIREMENTS.md` if present
 - Editing an existing architecture doc in place — edit `ARCHITECTURE.md` directly
 - Writing code per an architecture — the architecture-driven-coding skill enforces it
 - Reviewing a doc you did not produce

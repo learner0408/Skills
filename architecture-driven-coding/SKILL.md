@@ -11,7 +11,9 @@ description: >
 
 ## Instructions
 
-1. **Read conventions** — project-local `CONVENTIONS.md` if present, else `~/.config/opencode/CONVENTIONS.md`
+1. **Read conventions** — project-local `CONVENTIONS.md` if present, else
+   project-local `AGENTS.md`, else project-local `CLAUDE.md`, else
+   `~/.config/opencode/CONVENTIONS.md`
 2. **Locate `ARCHITECTURE.md`** at the project root (walk up from the current directory if needed)
 3. **If missing** — STOP. Do not write any code. Follow "Stop and Ask" below
 4. **Read and internalize** `ARCHITECTURE.md` before writing anything
@@ -28,7 +30,8 @@ description: >
 
 ## Out of Scope
 
-- Fixing bugs, debugging, or repairing existing code
+- Fixing bugs, debugging, or repairing existing code — route fix reports to
+  the `code-fixer` skill instead
 - Refactoring
 - Detailed test-case verification (handled by a separate skill)
 - Config edits, docs-only changes, scratch scripts
